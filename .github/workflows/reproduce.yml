@@ -1,0 +1,24 @@
+name: Reproduce
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Flutter 3.47
+        run: |
+          git clone https://github.com/flutter/flutter.git --depth 1 --branch 3.47.0 "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Verify WebAssembly build
+        run: |
+          flutter pub get
+          flutter build web --wasm
+      - name: Show pana tags
+        run: |
+          dart pub global activate pana 0.23.18
+          pana --json --no-warning --no-dartdoc . | tee pana.json
+          jq '.tags' pana.json
