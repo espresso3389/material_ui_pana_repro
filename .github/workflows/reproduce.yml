@@ -7,6 +7,12 @@ on:
 jobs:
   reproduce:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pana-version:
+          - 0.23.18
+          - 0.23.5
     steps:
       - uses: actions/checkout@v4
       - name: Install Flutter 3.47
@@ -17,8 +23,9 @@ jobs:
         run: |
           flutter pub get
           flutter build web --wasm
-      - name: Show pana tags
+      - name: Show pana ${{ matrix.pana-version }} tags
         run: |
-          dart pub global activate pana 0.23.18
-          pana --json --no-warning --no-dartdoc . | tee pana.json
+          set -o pipefail
+          dart pub global activate pana ${{ matrix.pana-version }}
+          dart pub global run pana:pana --json --no-warning --no-dartdoc . | tee pana.json
           jq '.tags' pana.json

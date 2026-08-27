@@ -9,11 +9,11 @@ flutter pub get
 flutter build web --wasm
 ```
 
-The included GitHub Actions workflow then runs the same package through pana 0.23.18 and prints its tags:
+The included GitHub Actions workflow then runs the same package through pana 0.23.18 and 0.23.5 and prints their tags:
 
 ```console
 dart pub global activate pana 0.23.18
-pana --json --no-warning --no-dartdoc .
+dart pub global run pana:pana --json --no-warning --no-dartdoc .
 ```
 
 This version is pinned because pana 0.23.5 reports `is:wasm-ready`, while the pdfrx Linux CI using pana 0.23.18 does
