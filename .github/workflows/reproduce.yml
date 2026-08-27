@@ -23,9 +23,10 @@ jobs:
         run: |
           flutter pub get
           flutter build web --wasm
-      - name: Show pana ${{ matrix.pana-version }} tags
+      - name: Require is:wasm-ready with pana ${{ matrix.pana-version }}
         run: |
           set -o pipefail
           dart pub global activate pana ${{ matrix.pana-version }}
           dart pub global run pana:pana --json --no-warning --no-dartdoc . | tee pana.json
           jq '.tags' pana.json
+          jq -e '.tags | any(. == "is:wasm-ready")' pana.json
