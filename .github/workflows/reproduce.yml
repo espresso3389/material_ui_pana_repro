@@ -19,6 +19,8 @@ jobs:
         run: |
           git clone https://github.com/flutter/flutter.git --depth 1 --branch 3.47.0 "$HOME/flutter"
           echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - name: Show Flutter environment
+        run: flutter doctor -v
       - name: Verify WebAssembly build
         run: |
           flutter pub get
